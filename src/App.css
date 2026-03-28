@@ -1,0 +1,90 @@
+/* App-specific styles */
+
+/* Ensure smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide default cursor when custom cursor is active */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  
+  a, button, [role="button"] {
+    cursor: none;
+  }
+}
+
+/* Section stacking for pinned sections */
+section {
+  position: relative;
+}
+
+/* Ensure proper z-index stacking */
+#hero { z-index: 10; }
+#harvest { z-index: 20; }
+#grid { z-index: 30; }
+#arsenal { z-index: 40; }
+#lock { z-index: 50; }
+#manifesto { z-index: 60; }
+
+/* Loading state */
+.loading {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.loaded {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(255, 42, 42, 0.3);
+  color: white;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #FF2A2A;
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .text-display {
+    font-size: 15vw;
+  }
+  
+  .text-display-sm {
+    font-size: 10vw;
+  }
+  
+  .text-display-xs {
+    font-size: 8vw;
+  }
+}
+
+/* Print styles */
+@media print {
+  .custom-cursor,
+  .custom-cursor-trail,
+  nav {
+    display: none !important;
+  }
+}
